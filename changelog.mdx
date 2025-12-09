@@ -1,0 +1,168 @@
+---
+title: Changelog
+description: Track updates and new features in jeffkazzee.
+---
+
+## Release History
+
+You find the latest changes, new features, and bug fixes for jeffkazzee here. Review release notes to understand updates and plan migrations.
+
+<Update label="2024-10-15" description="v2.1.0" tags={["feature", "improvement"]}>
+
+## New Features
+
+- Added real-time collaboration for documentation editing
+- Introduced AI-powered search suggestions
+
+## Improvements
+
+- Enhanced search performance by `>40%`
+- Updated UI with new brand color `#3B82F6`
+
+## Bug Fixes
+
+- Fixed markdown parsing errors with nested lists
+- Resolved image upload failures in dark mode
+
+</Update>
+
+<Update label="2024-09-25" description="v2.0.0" tags={["breaking", "feature"]}>
+
+## Breaking Changes
+
+- Removed legacy YAML frontmatter validator (use new schema instead)
+
+## New Features
+
+- Custom themes with CSS variables support
+- Integrated version control for pages
+
+## Bug Fixes
+
+- Patched authentication token refresh issues
+- Fixed sidebar navigation collapse on mobile
+
+</Update>
+
+<Update label="2024-08-10" description="v1.5.0" tags={["bugfix", "security"]}>
+
+## Security Updates
+
+- Updated dependencies to address CVE-2024-12345 vulnerability
+
+## Bug Fixes
+
+- Corrected API rate limiting enforcement
+- Fixed export to PDF layout shifts
+
+</Update>
+
+## Upcoming Changes
+
+<Callout kind="info">
+
+Prepare for v2.2.0 in November 2024, featuring plugin marketplace and advanced analytics.
+
+</Callout>
+
+## Migrate to Latest Version
+
+Follow these steps to update your jeffkazzee instance.
+
+<Steps>
+  <Step title="Backup Data" icon="database">
+
+  Export your documentation:
+
+  ```bash
+  jeffkazzee export --all --output ./backup
+  ```
+
+  </Step>
+  <Step title="Update Package" icon="download">
+
+  <CodeGroup tabs="npm,yarn,pnpm">
+  ```bash
+  npm install jeffkazzee@latest
+  ```
+  ```bash
+  yarn add jeffkazzee@latest
+  ```
+  ```bash
+  pnpm add jeffkazzee@latest
+  ```
+  </CodeGroup>
+
+  </Step>
+  <Step title="Run Migrations" icon="settings">
+
+  ```bash
+  jeffkazzee migrate --version 2.1.0
+  ```
+
+  Review changes in `migrations/2.1.0.md`.
+
+  </Step>
+  <Step title="Verify" icon="check-circle">
+
+  Test key features:
+
+  ```bash
+  jeffkazzee test --suite docs
+  ```
+
+  </Step>
+</Steps>
+
+## Changes by Platform
+
+<Tabs>
+  <Tab title="Node.js" icon="nodejs">
+
+  Update your `package.json`:
+
+  ```json
+  {
+    "dependencies": {
+      "jeffkazzee": "^2.1.0"
+    }
+  }
+  ```
+
+  </Tab>
+  <Tab title="Docker" icon="docker">
+
+  Pull latest image:
+
+  ```bash
+  docker pull jeffkazzee/docs:latest
+  docker-compose up -d
+  ```
+
+  </Tab>
+</Tabs>
+
+## Quick Links
+
+<Columns cols={3}>
+  <Card title="Migration Guide" icon="book-open" href="/docs/migration">
+    Detailed steps for v1 to v2.
+  </Card>
+  <Card title="API Reference" icon="code" href="/docs/api">
+    Updated endpoints and examples.
+  </Card>
+  <Card title="Contribute" icon="github" href="https://github.com/jeffkazzee/docs" target="_blank">
+    Report issues or submit PRs.
+  </Card>
+</Columns>
+
+<Expandable title="Detailed v2.0 Breaking Changes" default-open="false">
+
+In v2.0.0, the config format changed from `{apiKey}` to `api_key`. Update your `.jeffkazzeerc`:
+
+```yaml
+api_key: your-key-here
+theme_color: "#3B82F6"
+```
+
+</Expandable>

@@ -1,0 +1,104 @@
+---
+title: Welcome to jeffkazzee Documentation
+description: An overview of jeffkazzee, a platform for organizing and managing project documentation spaces.
+---
+
+## Overview
+
+jeffkazzee helps you create, organize, and manage documentation spaces for your projects. You build custom documentation hubs with version control, search, and collaboration features. Access your docs via web, API, or embeds to streamline team knowledge sharing.
+
+<Columns cols={3}>
+  <Card title="Centralized Docs" icon="book-open" href="/docs/spaces">
+    Organize all project documentation in one searchable space.
+  </Card>
+  <Card title="Real-time Collaboration" icon="users" href="/docs/collaboration">
+    Edit docs simultaneously with your team and track changes.
+  </Card>
+  <Card title="Customizable Themes" icon="palette" href="/docs/themes">
+    Apply your brand colors like `#3B82F6` for a professional look.
+  </Card>
+</Columns>
+
+## Key Benefits
+
+You gain speed and efficiency with jeffkazzee's intuitive tools. Key advantages include:
+
+- **Fast Search**: Full-text search across all docs with syntax highlighting.
+- **Version History**: Roll back changes or compare versions easily.
+- **Embed Anywhere**: Integrate docs into your apps or sites seamlessly.
+
+<Callout kind="tip">
+  Start with a free space to test features. Upgrade for unlimited collaborators and custom domains.
+</Callout>
+
+## Getting Oriented with the Dashboard
+
+Follow these steps to navigate your jeffkazzee dashboard effectively.
+
+<Steps>
+  <Step title="Create a Space" icon="plus">
+    Click the `New Space` button. Enter a name like `MyProjectDocs` and select a template.
+  </Step>
+  <Step title="Add Documents" icon="file-text">
+    Use the sidebar to create MDX pages. Drag and drop files for bulk import.
+  </Step>
+  <Step title="Configure Settings" icon="settings">
+    Go to `Space Settings` to set permissions, themes, and integrations.
+  </Step>
+</Steps>
+
+<Tabs>
+  <Tab title="Editor View" icon="edit-3">
+    Write in MDX with live preview. Supports components like `<Callout>` and code blocks.
+  </Tab>
+  <Tab title="Preview View" icon="eye">
+    View published docs with navigation, search, and dark mode toggle.
+  </Tab>
+  <Tab title="Analytics View" icon="bar-chart-3">
+    Track views, popular pages, and contributor activity.
+  </Tab>
+</Tabs>
+
+## Quick Integration Example
+
+Embed jeffkazzee docs in your app using our API.
+
+<CodeGroup tabs="JavaScript,React">
+  ```javascript
+  const JEFFKAZZEE_API_KEY = 'your-api-key';
+  const spaceId = 'proj-12345';
+
+  async function loadDocs() {
+    const response = await fetch(`https://api.jeffkazzee.com/spaces/${spaceId}/pages`, {
+      headers: { Authorization: `Bearer ${JEFFKAZZEE_API_KEY}` }
+    });
+    return response.json();
+  }
+  ```
+  ```jsx
+  import { useEffect, useState } from 'react';
+
+  function DocsEmbed({ spaceId }) {
+    const [pages, setPages] = useState([]);
+
+    useEffect(() => {
+      fetch(`https://api.jeffkazzee.com/spaces/${spaceId}/pages`)
+        .then(res => res.json())
+        .then(setPages);
+    }, [spaceId]);
+
+    return <div>{/* Render pages */}</div>;
+  }
+  ```
+</CodeGroup>
+
+<Expandable title="Frequently Asked Questions" default-open="false">
+  ### Can I use custom domains?
+  Yes, upgrade to Pro and connect your domain in space settings.
+
+  ### What file types are supported?
+  MDX, Markdown, images, and embeds. Convert others via the editor.
+
+  ### Is there a CLI tool?
+  Install with `npm install -g @jeffkazzee/cli` for local editing.
+</Expandable>

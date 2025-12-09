@@ -1,0 +1,151 @@
+---
+title: Configuring Your Documentation Space
+description: Customize your doc space with themes, permissions, and settings.
+---
+
+## Overview
+
+Customize your jeffkazzee Documentation space to match your brand and control access. Set themes using the brand color `#3B82F6`, manage user permissions, and import existing docs seamlessly.
+
+<Callout kind="tip">
+  Start with the dashboard at `/settings` to access all configuration options.
+</Callout>
+
+<Columns cols={3}>
+  <Card title="Theme & Branding" icon="palette" href="#theme-branding">
+    Apply custom colors and logos in minutes.
+  </Card>
+  <Card title="User Access" icon="users" href="#user-access">
+    Define roles and permissions for teams.
+  </Card>
+  <Card title="Import Docs" icon="upload" href="#import-docs">
+    Bring in Markdown or MDX files easily.
+  </Card>
+</Columns>
+
+## Theme and Branding
+
+Tailor the visual identity of your documentation site.
+
+<Steps>
+  <Step title="Access Settings" icon="settings">
+    Navigate to **Dashboard > Appearance**.
+  </Step>
+  <Step title="Set Brand Color">
+    Enter your primary color: `#3B82F6`.
+
+    ```json
+    {
+      "theme": {
+        "primaryColor": "#3B82F6",
+        "logoUrl": "https://your-site.com/logo.svg"
+      }
+    }
+    ```
+  </Step>
+  <Step title="Preview and Save" icon="check-circle">
+    Preview changes live, then click **Apply**.
+  </Step>
+</Steps>
+
+<CodeGroup tabs="JSON,YAML">
+  ```json
+  {
+    "theme": {
+      "primaryColor": "#3B82F6",
+      "fontFamily": "Inter, sans-serif",
+      "logo": {
+        "light": "/logo-light.svg",
+        "dark": "/logo-dark.svg"
+      }
+    }
+  }
+  ```
+  ```yaml
+  theme:
+    primaryColor: "#3B82F6"
+    fontFamily: Inter, sans-serif
+    logo:
+      light: /logo-light.svg
+      dark: /logo-dark.svg
+  ```
+</CodeGroup>
+
+## User Access Controls
+
+Control who views, edits, and administers your docs.
+
+<Tabs>
+  <Tab title="Admin" icon="shield">
+    Full access: edit content, manage users, configure settings.
+  </Tab>
+  <Tab title="Editor" icon="edit">
+    Edit and publish docs, no user management.
+  </Tab>
+  <Tab title="Viewer" icon="eye">
+    Read-only access to published pages.
+  </Tab>
+</Tabs>
+
+| Role   | View | Edit | Publish | Manage Users |
+|--------|------|------|---------|--------------|
+| Admin  | ✅   | ✅   | ✅      | ✅           |
+| Editor | ✅   | ✅   | ✅      | ❌           |
+| Viewer | ✅   | ❌   | ❌      | ❌           |
+
+<Expandable title="Advanced Permissions" default-open="false">
+
+Set granular permissions via API:
+
+```bash
+curl -X POST /api/permissions \
+  -H "Authorization: Bearer {YOUR_TOKEN}" \
+  -d '{
+    "userId": "user123",
+    "role": "editor",
+    "scopes": ["docs:write", "pages:publish"]
+  }'
+```
+
+</Expandable>
+
+## Importing Existing Docs
+
+Migrate your current documentation effortlessly.
+
+<Steps>
+  <Step title="Prepare Files" icon="folder">
+    Organize Markdown or MDX files in a directory.
+  </Step>
+  <Step title="Upload via UI">
+    Go to **Import > Drag & Drop** and select your folder.
+  </Step>
+  <Step title="Configure Paths">
+    Map source paths to docspace structure:
+
+    ```javascript
+    const importConfig = {
+      source: "./docs",
+      target: "/reference",
+      frontmatter: true
+    };
+    ```
+  </Step>
+  <Step title="Review and Import" icon="check">
+    Scan for errors, then import.
+  </Step>
+</Steps>
+
+<Callout kind="info">
+  Supports GitHub, GitLab, and local repos. Max 500 files per import.
+</Callout>
+
+```mermaid
+graph LR
+    A[Prepare Docs] --> B[Upload Files]
+    B --> C[Map Paths]
+    C --> D[Review & Import]
+    D --> E[Live Site]
+```
+
+Your space now reflects custom branding and secure access. Explore advanced options in the dashboard for SEO and analytics integration.

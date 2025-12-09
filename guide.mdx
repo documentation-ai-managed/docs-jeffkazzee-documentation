@@ -1,0 +1,122 @@
+---
+title: Managing Documentation Projects
+description: Step-by-step guide to organizing, editing, and collaborating on project docs.
+---
+
+## Overview
+
+Manage your jeffkazzee documentation projects efficiently by creating structured pages, leveraging collaboration tools, and applying version control. This guide walks you through essential workflows to keep your docs organized and up-to-date.
+
+<Callout kind="tip">
+  Start with a clear folder structure like `{docs}/guides/`, `{docs}/api/`, and `{docs}/changelog/` to maintain organization from the beginning.
+</Callout>
+
+## Creating and Structuring Pages
+
+Build your documentation hierarchy using MDX files with YAML frontmatter. Each page requires a title and description for navigation.
+
+<Steps>
+  <Step title="Create a New Page" icon="file-plus">
+    Navigate to your `{docs}` folder and add a new `{guide.mdx}` file.
+  </Step>
+  <Step title="Add Frontmatter" icon="settings">
+    Insert valid YAML at the top:
+
+````mdx
+```yaml
+---
+title: Your Page Title
+description: Brief page summary
+---
+```
+````
+
+  </Step>
+  <Step title="Structure Content" icon="layout">
+    Use H2 headings for sections and components like `<Steps>` for guides.
+  </Step>
+</Steps>
+
+<CodeGroup tabs="YAML,JSON">
+```yaml
+---
+title: API Reference
+description: Complete endpoint documentation
+tags: ["api", "reference"]
+---
+```
+
+```json
+{
+  "title": "API Reference",
+  "description": "Complete endpoint documentation",
+  "tags": ["api", "reference"]
+}
+```
+</CodeGroup>
+
+## Collaboration Features
+
+Invite team members to edit docs collaboratively. Use integrated tools for real-time changes and reviews.
+
+<Columns cols={2}>
+  <Card title="Real-time Editing" icon="edit-3" href="/docs/collaboration/realtime">
+    Multiple users edit simultaneously with live previews.
+  </Card>
+  <Card title="Review Workflows" icon="git-pull-request" href="/docs/collaboration/reviews">
+    Approve changes before merging to main.
+  </Card>
+  <Card title="Comments" icon="message-circle" href="/docs/collaboration/comments">
+    Inline feedback on specific sections.
+  </Card>
+  <Card title="Mentions" icon="at-sign" href="/docs/collaboration/mentions">
+    Notify `@team-member` for quick responses.
+  </Card>
+</Columns>
+
+<Tabs>
+  <Tab title="GitHub" icon="github">
+    Connect your repo for pull requests:
+
+    ```bash
+    git clone https://github.com/your-org/jeffkazzee-docs.git
+    git checkout -b feature/new-guide
+    git push origin feature/new-guide
+    ```
+  </Tab>
+  <Tab title="GitLab" icon="git-branch">
+    Use merge requests for structured reviews:
+
+    ```bash
+    git clone https://gitlab.com/your-group/jeffkazzee-docs.git
+    git checkout -b docs/update-guide
+    git push origin docs/update-guide
+    ```
+  </Tab>
+</Tabs>
+
+## Version Control Basics
+
+Track changes with Git to maintain a history of your documentation.
+
+| Action | Command | Purpose |
+|--------|---------|---------|
+| Initialize repo | `git init` | Start version control |
+| Commit changes | `git add . && git commit -m "Update guide"` | Save snapshots |
+| Create branch | `git checkout -b release/v2.0` | Isolate updates |
+| Merge changes | `git merge release/v2.0` | Integrate to main |
+
+<Expandable title="Advanced Git Tips" default-open="false">
+  Use `{git rebase}` for clean history:
+
+  ```bash
+  git rebase main feature-branch
+  git push --force-with-lease origin feature-branch
+  ```
+
+  Resolve conflicts by editing files and running `git add` before continuing.
+</Expandable>
+
+<Callout kind="info">
+  Regularly push to remote: `git push origin main` to sync with your team.
+</Callout>

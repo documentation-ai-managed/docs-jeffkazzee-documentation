@@ -1,0 +1,106 @@
+---
+title: Quickstart Guide
+description: Get up and running with your first documentation space in minutes.
+---
+
+## Overview
+
+Set up your jeffkazzee documentation space quickly. Follow these steps to create a new space, add a project, and navigate effectively. You will have a fully functional docs site in under five minutes.
+
+<Callout kind="tip">
+  Use your brand color `#3B82F6` in themes for a custom look.
+</Callout>
+
+## Create a New Documentation Space
+
+Follow these steps to start your first space.
+
+<Steps>
+  <Step title="Sign Up" icon="user-plus">
+    Visit jeffkazzee.com and create an account with your email.
+  </Step>
+  <Step title="Create Space" icon="plus">
+    Click **New Space** in the dashboard. Enter a name like `my-project-docs`.
+  </Step>
+  <Step title="Configure Basics" icon="settings">
+    Set your space slug (e.g., `my-project`) and brand color to `#3B82F6`.
+  </Step>
+</Steps>
+
+## Add Your First Project
+
+Integrate your project repository seamlessly.
+
+<Tabs>
+  <Tab title="GitHub" icon="github">
+    Connect your repo:
+    
+    ```bash
+    # Generate API token at github.com/settings/tokens
+    export GITHUB_TOKEN=ghp_your_token_here
+    ```
+    
+    Paste the token in jeffkazzee's GitHub integration settings.
+  </Tab>
+  <Tab title="GitLab" icon="git-branch">
+    Authorize GitLab:
+    
+    ```bash
+    # Use GitLab personal access token
+    export GITLAB_TOKEN=glpat-your_token_here
+    ```
+    
+    Select your project in the integration panel.
+  </Tab>
+</Tabs>
+
+<CodeGroup tabs="npm,yarn">
+  ```bash
+  npm install jeffkazzee-cli --save-dev
+  ```
+  ```bash
+  yarn add jeffkazzee-cli --dev
+  ```
+</CodeGroup>
+
+Run `npx jeffkazzee init` in your project root to sync docs automatically.
+
+## Basic Navigation
+
+Master the interface with these key areas.
+
+<Columns cols={3}>
+  <Card title="Sidebar" icon="menu" href="/docs/sidebar">
+    Access spaces, projects, and search from the left menu.
+  </Card>
+  <Card title="Editor" icon="edit-3" href="/docs/editor">
+    Write MDX docs with live preview and component library.
+  </Card>
+  <Card title="Preview" icon="eye" href="/docs/preview">
+    Publish and share your docs site instantly.
+  </Card>
+</Columns>
+
+## Next Steps
+
+<Expandable title="Advanced Configuration" default-open="false">
+
+Customize further:
+
+| Feature       | Command                  | Description                  |
+|---------------|--------------------------|------------------------------|
+| Theme Setup   | `jeffkazzee theme`       | Apply custom CSS and colors |
+| API Sync     | `jeffkazzee sync`        | Pull latest repo changes    |
+| Deploy       | `jeffkazzee deploy`      | Build and host docs         |
+
+</Expandable>
+
+Explore [API Reference](/docs/api) for programmatic access or [Themes](/docs/themes) for styling with `#3B82F6`.
+
+```mermaid
+graph LR
+    A[Sign Up] --> B[New Space]
+    B --> C[Add Project]
+    C --> D[Navigate & Edit]
+    D --> E[Publish Docs]
+```
